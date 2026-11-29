@@ -92,6 +92,6 @@ describe('opensOnResults', () => {
 
 describe('pageTitle', () => {
   it('leads with the place', () => {
-    expect(pageTitle('Paris')).toBe('Paris: this week’s satellite images and passes · Watched')
+    expect(pageTitle('Paris')).toBe('Paris: this week’s satellite images and passes · satellitemaxxing')
   })
 })

@@ -106,7 +106,18 @@ function overflightHtml(): Plugin {
         html = html.replaceAll('__SITE_ORIGIN__', origin).replaceAll('__APP_VERSION__', appVersion())
         // The app's page only: the dev server also serves admin.html (?mock=1), which has no boot language or words.
         if (!/(^|[\\/])index\.html$/.test(ctx.filename)) return html
-        html = withLocaleBoot(html, ctx.bundle ? localePreloads(ctx.bundle, base) : undefined, ctx.bundle ? scriptFonts(ctx.bundle, base) : undefined)
+        if (base !== '/') {
+          html = html
+            .replaceAll('href="/favicon.svg"', `href="${base}favicon.svg"`)
+            .replaceAll('href="/textures/', `href="${base}textures/`)
+            .replaceAll('href="/data/', `href="${base}data/`)
+        }
+        html = withLocaleBoot(
+          html,
+          ctx.bundle ? localePreloads(ctx.bundle, base) : undefined,
+          ctx.bundle ? scriptFonts(ctx.bundle, base) : undefined,
+          base,
+        )
         const bundle = ctx.bundle
         if (!bundle) return html
         const tags: { tag: string; attrs: Record<string, string | boolean>; injectTo: 'head' }[] = []
@@ -181,7 +192,12 @@ function scriptFonts(bundle: OutputBundle, base: string): Record<string, string[
  * index.html with the boot language script after <meta charset> and the loading screen's words after it. The script
  * is src/i18n/boot.ts's function itself (serialised), so the build and the tests run the same code.
  */
-function withLocaleBoot(html: string, preload: Record<string, string[]> | undefined, fonts: Record<string, string[]> | undefined): string {
+function withLocaleBoot(
+  html: string,
+  preload: Record<string, string[]> | undefined,
+  fonts: Record<string, string[]> | undefined,
+  base = '/',
+): string {
   const data: BootData = {
     locales: Object.fromEntries(Object.values(LOCALE_INFO).map((l) => [l.code, [l.script, l.dir, l.listed ? 1 : 0]])),
     ...(preload ? { preload } : {}),
@@ -191,11 +207,12 @@ function withLocaleBoot(html: string, preload: Record<string, string[]> | undefi
   const min = (code: string) => minifySync('boot.js', code, {}).code.trim().replace(/;$/, '')
   const boot = `<script>${min(`(${bootLocale.toString()})(${json(data)})`)}</script>`
   const text = Object.fromEntries(Object.entries(BOOT_TEXT).filter(([k]) => k !== 'en'))
+  const placePath = `${base === '/' ? '' : base.replace(/\/$/, '')}${PLACE_PREFIX}/`
   const words =
     `<script>(function(t){var e=t[document.documentElement.lang];if(!e)return;var b=document.getElementById('boot-static');` +
     `if(b){b.setAttribute('aria-label',e.loading);var n=b.querySelector('.bs-note');if(n)n.textContent=e.slow}` +
     // The title is the landing's: a place page keeps its own until the app names the place (src/app/head.ts).
-    `if(location.pathname.indexOf(${json(`${PLACE_PREFIX}/`)})!==0)document.title=e.title})(${json(text)})</script>`
+    `if(location.pathname.indexOf(${json(placePath)})!==0)document.title=e.title})(${json(text)})</script>`
   const charset = /<meta charset="UTF-8" \/>\r?\n/
   if (!charset.test(html) || !html.includes('<!-- boot-text -->')) throw new Error('index.html: missing <meta charset> or <!-- boot-text -->')
   return html.replace(charset, (m) => `${m}    ${boot}\n`).replace('<!-- boot-text -->', words)
@@ -215,6 +232,7 @@ function appVersion(): string {
 }
 
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), overflightHtml(), blockerNames()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // The workers' own bundles (the pixels worker, the engine pool) get the same name check.

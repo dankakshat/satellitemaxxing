@@ -337,9 +337,10 @@ function StandInGlobe() {
     const canvas = ref.current
     if (!canvas) return
     void (async () => {
+      const texBase = `${((typeof import.meta !== 'undefined' && (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL) || '/').replace(/\/?$/, '/')}textures/`
       const [dayImg, nightImg] = await Promise.all([
-        (SLOW ? sleep(4200) : Promise.resolve()).then(() => loadImage('/textures/earth-day-1k.webp')),
-        loadImage('/textures/earth-night-1k.webp'),
+        (SLOW ? sleep(4200) : Promise.resolve()).then(() => loadImage(`${texBase}earth-day-1k.webp`)),
+        loadImage(`${texBase}earth-night-1k.webp`),
       ])
       if (!alive) return
       const day = pixels(dayImg)

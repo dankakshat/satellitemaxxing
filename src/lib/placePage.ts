@@ -46,8 +46,14 @@ export interface PagePlace {
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
+const APP_ROOT = ((typeof import.meta !== 'undefined' && (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL) || '/').replace(/\/?$/, '/')
+const SUB_PLACE_PREFIX = APP_ROOT === '/' ? PLACE_PREFIX : `${APP_ROOT.slice(0, -1)}${PLACE_PREFIX}`
+
 /** Whether `pathname` is a place page's (or the list's): an address the app never writes a search onto. */
-export const isPlacePath = (pathname: string) => pathname === PLACE_PREFIX || pathname.startsWith(`${PLACE_PREFIX}/`)
+export const isPlacePath = (pathname: string) =>
+  pathname === PLACE_PREFIX ||
+  pathname.startsWith(`${PLACE_PREFIX}/`) ||
+  (SUB_PLACE_PREFIX !== PLACE_PREFIX && (pathname === SUB_PLACE_PREFIX || pathname.startsWith(`${SUB_PLACE_PREFIX}/`)))
 
 /** The place in a page's JSON script, checked field by field (the file is ours, but a cached copy may be older). */
 export function parsePagePlace(json: string | null | undefined): PagePlace | undefined {
@@ -115,7 +121,7 @@ export function isPagePlace(place: NamedSpot, page: PagePlace | undefined): page
  * The path a search or the landing is written onto: the one the visitor is on, except a place page's, which names
  * one place only.
  */
-export const homePath = (pathname: string) => (isPlacePath(pathname) ? '/' : pathname)
+export const homePath = (pathname: string) => (isPlacePath(pathname) ? APP_ROOT : pathname)
 
 /**
  * The query that names `place` (with `passId` open): `q=<lat>,<lon>&n=<label>[&p=<passId>]`. Coordinates are rounded
@@ -139,6 +145,6 @@ export function addressOf(place: NamedSpot, passId: string | undefined, page: Pa
 
 /** Whether a load of this address opens straight onto results: a `?q=` or `?s=` link, or a place page. */
 export function opensOnResults(pathname: string, search: string): boolean {
-  if (/[?&](q|s)=/.test(search)) return pathname === '/' || isPlacePath(pathname)
+  if (/[?&](q|s)=/.test(search)) return pathname === '/' || pathname === APP_ROOT || isPlacePath(pathname)
   return !!bootPlace(pathname)
 }

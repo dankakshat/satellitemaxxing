@@ -38,7 +38,8 @@ export interface LocalPlace {
   exact?: boolean
 }
 
-const BASE = `/places/${PLACES_VERSION}`
+const APP_BASE = ((typeof import.meta !== 'undefined' && (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL) || '/').replace(/\/$/, '')
+const BASE = `${APP_BASE}/places/${PLACES_VERSION}`
 const LANDMARKS = 'l.txt'
 const GROUPS = new Set(PLACE_GROUPS.match(/../g) ?? [])
 const SPLIT = new Set(PLACE_SPLIT.split(','))

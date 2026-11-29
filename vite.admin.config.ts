@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { blockerNames } from './scripts/blockerNames.ts'
 
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), blockerNames()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   publicDir: false,
