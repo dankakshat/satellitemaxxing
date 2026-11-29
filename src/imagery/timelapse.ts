@@ -378,7 +378,7 @@ const realDeps: TimelapseDeps = {
     const r = await fetchPixels(cropUrl(scene, place, 64), signal)
     return r.pixels ? (isBlank(r.pixels.data) ? BLANK : blueFloor(r.pixels.data)) : undefined
   },
-  frame: async (scene, place, px, signal) => URL.createObjectURL(await tonedImageBlob(cropUrl(scene, place, px), { signal, timeoutMs: 20_000 })),
+  frame: async (scene, place, px, signal) => URL.createObjectURL(await tonedImageBlob(cropUrl(scene, place, px), { signal, timeoutMs: 45_000 })),
 }
 
 interface Pick {

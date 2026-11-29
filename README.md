@@ -3,8 +3,13 @@
 <h3 align="center">Every satellite overhead, reimagined in obsidian &amp; gold glass.</h3>
 
 <p align="center">
-  Pick any place on Earth. <b>satellitemaxxing</b> tracks 17,000+ satellites in your browser via SGP4, pulls real optical, radar, and geostationary Earth observation imagery, and frames it over an interactive 3D studio orbital stage.<br>
-  Built on <a href="https://github.com/dev-Armaan/satellites">dev-Armaan/satellites</a> (MIT).
+  Pick any place on Earth. <b>satellitemaxxing</b> tracks 17,000+ satellites in your browser via SGP4, pulls real optical, radar, and geostationary Earth observation imagery, and frames it over an interactive 3D studio orbital stage.
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.jpg" width="100%" alt="satellitemaxxing Bento Glass Dashboard for Lovely Professional University (31.26°N, 75.71°E): glowing cursive satellitemaxxing wordmark above smoked frosted-glass telemetry cards, 1,521 SGP4 passes, 32 real optical and radar satellite captures, a champagne-gold Action bar, and the 3D WebGL Earth floating above a golden pedestal.">
+  <br>
+  <sub><b>Lovely Professional University (31.26°N, 75.71°E)</b> in the obsidian &amp; champagne-gold Bento dashboard — <a href="docs/readme/demo-lpu.mp4">▶ Watch full video walkthrough (MP4)</a>.</sub>
 </p>
 
 ## What it does
@@ -20,17 +25,17 @@
 - **Shares it.** Every link unfurls into a card made from the real photo.
 
 <p align="center">
-  <img src="docs/readme/reveal.webp" width="49%" alt="A pass replay: an orange scan line moves along the satellite's track and uncovers a Sentinel-2C photo of Palm Jumeirah line by line, while a counter runs from LINE 0000 to 1024.">
-  <img src="docs/readme/timelapse.webp" width="49%" alt="A time-lapse of Egypt's New Administrative Capital from 2015 to 2026: bare desert with one highway becomes a grid of districts, parks, towers and ring roads, one clear Sentinel-2 frame a year.">
+  <img src="docs/readme/reveal.webp" width="49%" alt="Pushbroom pass replay over Lovely Professional University: the champagne-gold scan line sweeps along Sentinel-2B's orbital track over India and reveals a 10 m Copernicus photo line by line from LINE 0000 to 1024.">
+  <img src="docs/readme/timelapse.webp" width="49%" alt="Sentinel-2 2015–2026 time-lapse of Lovely Professional University in frosted obsidian glass: clear annual frames dissolving across eleven years around 31.26°N, 75.71°E.">
   <br>
-  <sub>A pass replay, and eleven years of Egypt's new capital rising out of the desert.</sub>
+  <sub>Sentinel-2B pushbroom pass replay over Lovely Professional University, and an 11-year Sentinel-2 time-lapse.</sub>
 </p>
 
 <p align="center">
-  <img src="docs/readme/phone.jpg" width="39.6%" alt="Two phone screens. Left: results for Palm Jumeirah, the globe at night above a sheet that reads '262 satellites watched Palm Jumeirah. 1,713 images were made public.' with a Share button, gallery filters and the closest-look photo. Right: the time-lapse of Egypt's New Administrative Capital at 2024, with a year slider, Share and Video buttons.">
-  <img src="docs/readme/card.jpg" width="59.4%" alt="The share card for a pass: the Sentinel-2B photo of Palm Jumeirah with a reticle and a 1 km scale bar on the left; on the right the date, the headline '260 satellites watched Palm Jumeirah.' and altitude 792 km, off-nadir 5.4° and pixel 10 m.">
+  <img src="docs/readme/phone.jpg" width="39.6%" alt="Two mobile satellitemaxxing screens. Left: the obsidian and gold Bento landing view with 16,935 live orbits, quick-jump landmark cards, and bottom floating dock. Right: Lovely Professional University (31.26°N, 75.71°E) with 1,522 passes, 32 matched captures, Sentinel-2B 0% cloud imagery, and Geo watcher telemetry.">
+  <img src="docs/readme/card.jpg" width="59.4%" alt="satellitemaxxing share postcard for Lovely Professional University: Sentinel-2B 10 m natural-color campus imagery with a champagne-gold crosshair reticle and 1 km scale bar alongside 7-day telemetry counts (261 satellites, 1,711 captures).">
   <br>
-  <sub>On a phone, and the card a shared pass unfurls into.</sub>
+  <sub>Mobile Bento UI, and the exportable postcard share card for Lovely Professional University.</sub>
 </p>
 
 ## What *watched* means
@@ -83,7 +88,7 @@ one thread. [`src/engine/passes.ts`](src/engine/passes.ts)
 ### 17,000 satellites on the GPU
 
 <p align="center">
-  <img src="docs/readme/landing.jpg" width="100%" alt="The landing page: the headline 'Something watched you this week.', a search field, Use my location, example places (Area 51, Central Park, Giza, Surprise me) and a hint to click the globe to drop a pin on the left; on the right, the globe over the Pacific wrapped in a halo of about 17,000 active satellites.">
+  <img src="docs/readme/landing.jpg" width="100%" alt="satellitemaxxing home Bento glass dashboard: glowing cursive satellitemaxxing signature above frosted obsidian glass cards, 16,935 live SGP4 orbits, quick-jump target cards (Area 51, Central Park, Pyramids of Giza, Palm Jumeirah), left floating navigation pill dock, and interactive 3D WebGL Earth floating above a lit champagne-gold pedestal.">
 </p>
 
 The globe draws every active object in the catalog. A vertex shader solves Kepler's equation for each one, every
@@ -128,8 +133,8 @@ The full account, including which services see a place you look up, is in [`docs
 Node 22.12+, 24 or 26+.
 
 ```bash
-git clone https://github.com/dev-Armaan/satellites.git
-cd satellites
+git clone https://github.com/dankakshat/satellitemaxxing.git
+cd satellitemaxxing
 npm install
 npm run dev
 ```
@@ -207,11 +212,4 @@ asset's license is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 Issues and pull requests are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) lists the checks to run first. Report
 security issues privately, as [SECURITY.md](SECURITY.md) describes.
 
-Code under the [MIT License](LICENSE), © 2026 Armaan Gupta. Imagery, orbital data, textures and fonts keep their own
-terms. The Watched name and wordmark identify the official site, so please don't present a fork as it.
-
-<br>
-
-<p align="center">
-  <sub>Made by Armaan Gupta · <a href="https://x.com/armaangupt0">@armaangupt0</a> on X</sub>
-</p>
+Code under the [MIT License](LICENSE). Imagery, orbital data, textures and fonts keep their own terms.

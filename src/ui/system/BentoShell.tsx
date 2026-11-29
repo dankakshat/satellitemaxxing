@@ -125,9 +125,9 @@ export function BentoShell({
       if (r.width > 80 && r.height > 80) {
         st.setStageBox({
           x: Math.round(r.left),
-          y: Math.round(r.top - 14),
+          y: Math.round(r.top - 16),
           w: Math.round(r.width),
-          h: Math.round(r.height - 6),
+          h: Math.round(r.height - 20),
         })
         st.setUiInsets({ left: 0, right: 0, bottom: 0 })
       }

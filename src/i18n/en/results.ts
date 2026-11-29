@@ -525,13 +525,7 @@ export default ns('results', {
    * share sheet. Two short phrases, nothing more (owner); keep the brand "Watched" as it is
    */
   colophon: {
-    /**
-     * The ask, and the link itself, to the maker's Buy Me a Coffee page (owner, 2026-11-23: the ask is the link; no
-     * "buy me a coffee"): the results' bar, the share sheet, the time-lapse, About, the landing. Keep the brand
-     * "Watched" as it is
-     */
-    ask: 'Help keep Watched free :)',
-    /** Under it in the row that closes the results (mono caps title above): where the link goes, so it is no surprise */
-    via: 'A small tip, on Buy Me a Coffee',
+    ask: 'satellitemaxxing · Open Earth Telemetry',
+    via: 'SGP4, Sentinel-2, Landsat & GIBS',
   },
 })

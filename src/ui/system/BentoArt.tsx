@@ -6,48 +6,48 @@
 export function SignatureBackdrop({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 720 112"
+      viewBox="0 6 700 94"
       fill="none"
       aria-hidden="true"
       className={className}
       preserveAspectRatio="xMidYMid meet"
     >
       <defs>
-        <linearGradient id="sm-sig-grad" x1="32" y1="20" x2="688" y2="88" gradientUnits="userSpaceOnUse">
+        <linearGradient id="sm-sig-grad" x1="28" y1="20" x2="672" y2="78" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#d9b42c" stopOpacity="0.82" />
           <stop offset="50%" stopColor="#f8df6e" stopOpacity="0.98" />
           <stop offset="100%" stopColor="#e5be32" stopOpacity="0.86" />
         </linearGradient>
       </defs>
       {/* Continuous single-line editorial cursive wordmark: s a t e l l i t e m a x x i n g */}
-      <g transform="rotate(-3.2 360 64)">
+      <g>
         <path
-          d="M52 74c-9-11 4-30 18-30 11 0 11 11 2 18-11 8-20 18-9 25 12 7 25-12 32-24 6-10 14-14 17-6 3 8-9 23-15 21-6-1 8-20 17-21 8-1 3 16 12 20 8 3 16-14 23-31 7-17 12-32 8-33-5-1-13 24-11 44 2 15 13 16 22 3 9-12 16-21 12-26-4-4-14 8-12 20 2 11 13 13 22 1 10-14 20-45 25-52 4-6 9-1 4 14-6 17-15 39-9 48 6 9 18-4 27-23 9-19 18-47 13-48-5-2-15 28-14 48 1 15 13 17 22 2 7-11 11-20 11-22 1-1-3 18 5 22 8 4 19-12 25-28 7-15 12-30 7-31-4-1-14 25-11 45 2 13 13 14 21 0 7-11 12-22 8-24-4-2-13 11-11 21 2 11 14 11 22-1 6-9 10-17 13-16 3 2-2 17 3 19 6 2 14-18 21-18 7 0 2 18 9 18 7 0 14-19 21-17 7 2 1 18 8 19 8 1 16-18 21-18 6 0 2 17 10 18"
+          d="M42 66c-9-11 4-28 18-28 10 0 10 10 2 16-10 7-18 16-8 23 11 6 24-11 31-22 6-9 13-13 16-5 3 7-9 21-15 19-5-1 8-18 16-19 7-1 3 15 12 18 7 3 15-13 21-28 6-16 11-29 7-30-4-1-12 22-10 40 2 14 12 15 20 3 8-11 14-19 11-24-4-4-13 7-11 18 2 10 12 12 20 1 9-12 18-41 23-47 4-5 8-1 4 12-5 15-14 35-8 43 5 8 16-3 24-21 8-17 17-42 12-43-5-1-14 25-13 43 1 14 12 15 20 2 6-10 10-18 10-20 1-1-3 16 4 20 7 4 17-11 23-25 6-14 11-27 7-28-4-1-13 23-10 41 2 12 12 13 19 0 6-10 11-20 8-22-4-2-12 10-10 19 2 10 13 10 20-1 6-8 9-16 12-14 3 2-2 15 3 17 5 2 13-16 19-16 7 0 2 16 8 16 6 0 13-17 19-15 6 2 1 16 8 17 7 1 14-16 19-16 5 0 1 14 9 16 7 2 15-15 20-16 5-1 10 6 8 14-2 8-10 13-15 8-5-4-1-16 8-16 7 0 10 13 17 15"
           stroke="url(#sm-sig-grad)"
           strokeWidth="3.4"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
-          d="M498 54c10 8 18 18 24 26M522 53c-9 8-19 18-25 26M532 54c10 8 18 18 24 26M556 53c-9 8-18 18-24 26M568 56c-2 11-1 22 7 22 7 0 14-14 17-22-1 8-2 22 3 22 5 0 12-19 19-17 6 2 1 17 8 18 8 1 16-17 23-17 7 0 6 14 0 18-8 5-17-3-11-12M652 55c-3 13-10 34-19 39-9 4-13-5-3-13 11-8 24-12 32-17"
+          d="M484 48c10 8 18 17 24 24M508 47c-9 8-18 17-24 24M518 48c10 8 18 17 24 24M542 47c-9 8-18 17-24 24M554 50c-2 10-1 20 7 20 7 0 14-13 17-20-1 7-2 20 3 20 5 0 12-17 19-15 6 2 1 15 8 16 8 1 16-15 23-15 7 0 6 13 0 16-8 5-17-3-11-11M638 49c-3 12-10 30-19 35-9 4-13-5-3-12 11-7 24-11 32-15"
           stroke="url(#sm-sig-grad)"
           strokeWidth="3.4"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
-          d="M142 36h22M306 36h22"
+          d="M126 30h22M284 30h22"
           stroke="url(#sm-sig-grad)"
           strokeWidth="2.8"
           strokeLinecap="round"
         />
-        <circle cx="348" cy="34" r="3.8" fill="#f8df6e" />
-        <circle cx="572" cy="40" r="3.8" fill="#f8df6e" />
+        <circle cx="322" cy="28" r="3.6" fill="#f8df6e" />
+        <circle cx="558" cy="34" r="3.6" fill="#f8df6e" />
         <path
-          d="M72 90C215 104 490 100 664 80"
+          d="M54 84C200 96 470 94 646 78"
           stroke="#ecc93d"
           strokeOpacity="0.4"
-          strokeWidth="1.35"
+          strokeWidth="1.3"
           strokeLinecap="round"
         />
       </g>

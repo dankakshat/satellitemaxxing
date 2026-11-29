@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 86px 26px 22px 86px;
+  padding: 92px 26px 22px 86px;
 }
 
 .composition {
@@ -30,9 +30,9 @@
 .signature {
   position: absolute;
   left: 50%;
-  top: -66px;
+  top: -72px;
   transform: translateX(-50%);
-  width: clamp(380px, 62%, 530px);
+  width: clamp(390px, 64%, 540px);
   height: auto;
   z-index: 0;
   pointer-events: none;
