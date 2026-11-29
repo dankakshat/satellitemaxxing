@@ -35,19 +35,20 @@ import type { Pass, Place } from '@/types'
 import { ShareSheet, usePrefetchCardMeasure } from '@/ui/share'
 import { Button, Glyph, Rule, Sheet, cx, safeAreaTop, useIsMobile, useMediaQuery, useReducedMotion, useViewportHeight } from '@/ui/system'
 import { ComputingBody } from './ComputingBody'
-import { Gallery, galleryCtl } from './Gallery'
+import { Gallery, galleryCtl } from './Gallery.tsx'
 import { Lightbox } from './Lightbox'
 import { GeoWatchers } from './GeoWatchers'
 import { DetailHeader, OverviewHeader, rememberPlace } from './Headers'
 import { PassDetail, PhotoPassView } from './PassDetail'
 import { PassList } from './PassList'
+import { ResultsBento } from './ResultsBento'
 import { Headline, MoreLine, Notes, Verdicts, countPending, enterStyle } from './Summary'
 import { Timeline } from './Timeline'
 import { TimelapseLayer, TimelapseRow } from './TimelapseEntry'
 import { Colophon, ColophonBar } from './Colophon'
 import { clearPass, focusPass, quiet, startReplay, togglePlay } from './actions'
 import { crossed, onSceneFrame } from './capture'
-import { useGallery } from './gallery'
+import { useGallery } from './gallery.ts'
 import { isClouded } from './lib/bestLook'
 import { captureFor } from './lib/captures'
 import { replayWindow } from './lib/replay'
@@ -130,6 +131,7 @@ function predictSnaps(key: string, reportKey: string, vh: number, reduced: boole
 
 export function ResultsView({ onBack, onRetry, onSearch }: ResultsViewProps) {
   const phase = useApp((st) => st.phase)
+  const uiMode = useApp((st) => st.uiMode)
   const place = useApp((st) => st.place)
   const shared = useApp((st) => st.shared)
   // PERF-03: the report lands in a deferred render, so the arrival never blocks a frame of the flight.
@@ -641,7 +643,12 @@ export function ResultsView({ onBack, onRetry, onSearch }: ResultsViewProps) {
     }
   }, [mobile, shownKey, full])
 
-  useInsets(sectionRef, timelineRef, mobile, [shownKey, computing, full, shortLandscape])
+  const showSheet = !(!shownPass && (uiMode === 'dashboard' || uiMode === 'globe'))
+  useLayoutEffect(() => {
+    if (!showSheet && uiMode === 'globe') useApp.getState().setUiInsets({ left: 0, right: 0, bottom: 0 })
+  }, [showSheet, uiMode])
+
+  useInsets(sectionRef, timelineRef, mobile, [shownKey, computing, full, shortLandscape, showSheet])
   useShellExit(sectionRef, timelineRef, mobile)
 
   // ── render ─────────────────────────────────────────────────────────────────────────────
@@ -727,69 +734,81 @@ export function ResultsView({ onBack, onRetry, onSearch }: ResultsViewProps) {
 
   return (
     <>
-      <Sheet
-        label={place ? m.sheetLabel(placeName(place)) : m.computingPasses}
-        header={
-          <GlideHeight swapKey={headerKeyOf(staged.shown)}>
-            <div key={headerKeyOf(staged.shown)} className={cx(headSwapClass, headActions && s.headActions)} style={dirStyle}>
-              {header}
-              {headActions ? footer : null}
-            </div>
-          </GlideHeight>
-        }
-        // LAP-01: the footer is part of the view: it fades out and in with the header and the body, never pops.
-        footer={
-          headActions || !footer ? undefined : (
-            <div className={headSwapClass} style={dirStyle}>
-              {footer}
-            </div>
-          )
-        }
-        snaps={snaps}
-        snap={sheetSnap}
-        onSnapChange={onSnapChange}
-        onVisibleChange={mobile ? publishSheetInset : undefined}
-        className={cx(
-          s.vars,
-          s.panel,
-          !mobile && s.desk,
-          !mobile && (computing ? s.isComputing : s.isResults),
-          shortLandscape && s.shortLandscape,
-          continued && s.noEnter,
-        )}
-        bodyClassName={s.body}
-        bodyRef={bodyRef}
-      >
-        <div ref={innerRef} key={shownKey} className={cx(s.stage, swapClass)} style={dirStyle} data-detail-root={shownPass ? '' : undefined}>
-          {shownKey === 'computing' || !lastModel.current ? (
-            <ComputingBody t0={t0} tz={placeTz} />
-          ) : shownPass && shownKey === 'photo' ? (
-            <PhotoPassView model={lastModel.current} pass={shownPass} mobile={mobile} />
-          ) : shownPass ? (
-            <PassDetail key={shownPass.id} model={lastModel.current} pass={shownPass} />
-          ) : (
-            <Overview
-              model={lastModel.current}
-              mobile={mobile}
-              compactTimeline={mobile || shortLandscape}
-              noSummaryRule={shortDesk || shortLandscape}
-              wide={shortLandscape}
-              full={full}
-              enterKey={enterKey}
-              selectedId={selectedId}
-              onSelect={select}
-              onShare={shareHero}
-              onShareWeek={shareWeek}
-              onRetry={onRetry}
-              invite={!!shared && !inviteClosed && !searching}
-              onCheckPlace={openSearch}
-              onCloseInvite={() => setInviteClosed(true)}
-            />
+      {!showSheet && uiMode === 'dashboard' ? (
+        <ResultsBento
+          place={place}
+          model={shownModel}
+          computing={computing}
+          onSelect={select}
+          onShareWeek={shareWeek}
+          onSearch={onSearch}
+          onBack={back}
+        />
+      ) : showSheet ? (
+        <Sheet
+          label={place ? m.sheetLabel(placeName(place)) : m.computingPasses}
+          header={
+            <GlideHeight swapKey={headerKeyOf(staged.shown)}>
+              <div key={headerKeyOf(staged.shown)} className={cx(headSwapClass, headActions && s.headActions)} style={dirStyle}>
+                {header}
+                {headActions ? footer : null}
+              </div>
+            </GlideHeight>
+          }
+          // LAP-01: the footer is part of the view: it fades out and in with the header and the body, never pops.
+          footer={
+            headActions || !footer ? undefined : (
+              <div className={headSwapClass} style={dirStyle}>
+                {footer}
+              </div>
+            )
+          }
+          snaps={snaps}
+          snap={sheetSnap}
+          onSnapChange={onSnapChange}
+          onVisibleChange={mobile ? publishSheetInset : undefined}
+          className={cx(
+            s.vars,
+            s.panel,
+            !mobile && s.desk,
+            !mobile && (computing ? s.isComputing : s.isResults),
+            shortLandscape && s.shortLandscape,
+            continued && s.noEnter,
           )}
-        </div>
-      </Sheet>
+          bodyClassName={s.body}
+          bodyRef={bodyRef}
+        >
+          <div ref={innerRef} key={shownKey} className={cx(s.stage, swapClass)} style={dirStyle} data-detail-root={shownPass ? '' : undefined}>
+            {shownKey === 'computing' || !lastModel.current ? (
+              <ComputingBody t0={t0} tz={placeTz} />
+            ) : shownPass && shownKey === 'photo' ? (
+              <PhotoPassView model={lastModel.current} pass={shownPass} mobile={mobile} />
+            ) : shownPass ? (
+              <PassDetail key={shownPass.id} model={lastModel.current} pass={shownPass} />
+            ) : (
+              <Overview
+                model={lastModel.current}
+                mobile={mobile}
+                compactTimeline={mobile || shortLandscape}
+                noSummaryRule={shortDesk || shortLandscape}
+                wide={shortLandscape}
+                full={full}
+                enterKey={enterKey}
+                selectedId={selectedId}
+                onSelect={select}
+                onShare={shareHero}
+                onShareWeek={shareWeek}
+                onRetry={onRetry}
+                invite={!!shared && !inviteClosed && !searching}
+                onCheckPlace={openSearch}
+                onCloseInvite={() => setInviteClosed(true)}
+              />
+            )}
+          </div>
+        </Sheet>
+      ) : null}
 
-      {!mobile && !shortLandscape && model && dockFull ? (
+      {showSheet && !mobile && !shortLandscape && model && dockFull ? (
         <TimelineDock dockRef={timelineRef} className={cx(s.vars, s.timelineDock, dockEnter && s.dockEnter)}>
           <Timeline model={model} selectedId={selectedId} onSelect={select} index={shortDesk ? '03' : '04'} />
         </TimelineDock>

@@ -47,6 +47,15 @@ export type Phase =
   | 'results' // report available
   | 'error'
 
+export type UiMode = 'dashboard' | 'passes' | 'globe'
+
+export interface StageBox {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
 export type CameraIntent =
   | { kind: 'overview' } // slow orbit, whole Earth, slightly offset so the HUD breathes
   | { kind: 'place'; lat: number; lon: number } // fly to place, regional altitude
@@ -77,6 +86,10 @@ export interface AppState {
   camera: CameraIntent
   /** Measured UI coverage of the viewport; the camera frames around it. Survives reset(). */
   uiInsets: UiInsets
+  /** Active dashboard presentation mode: Bento luxury dashboard, docked passes list, or unobstructed 3D globe. */
+  uiMode: UiMode
+  /** Podium Earth aperture rect (CSS px) on the Bento dashboard; frames the globe right above the golden disc. */
+  stageBox?: StageBox
   cameraFlight: CameraFlight
   /** performance.now() ms until which UI entrances are animating; the globe defers heavy GPU work until then. */
   motionBusyUntil: number
@@ -113,6 +126,8 @@ export interface AppState {
   setCamera: (c: CameraIntent) => void
   /** Shallow merge; no-op when every provided value is within 1px of the current one. */
   setUiInsets: (p: Partial<UiInsets>) => void
+  setUiMode: (m: UiMode) => void
+  setStageBox: (b?: StageBox) => void
   setCameraFlight: (f: CameraFlight) => void
   /** Extend motionBusyUntil to at least now + ms */
   holdMotion: (ms: number) => void
@@ -134,6 +149,7 @@ export const useApp = create<AppState>((set) => ({
   replayRate: 60,
   camera: { kind: 'overview' },
   uiInsets: { top: 0, right: 0, bottom: 0, left: 0 },
+  uiMode: 'dashboard',
   cameraFlight: { id: 0, flying: false, eta: 0, arrivedAt: 0 },
   motionBusyUntil: 0,
   aboutOpen: false,
@@ -161,6 +177,22 @@ export const useApp = create<AppState>((set) => ({
       const changed = (Object.keys(p) as (keyof UiInsets)[]).some((k) => Math.abs((p[k] ?? cur[k]) - cur[k]) > 1)
       return changed ? { uiInsets: { ...cur, ...p } } : {}
     }),
+  setUiMode: (uiMode) => set({ uiMode }),
+  setStageBox: (stageBox) =>
+    set((st) => {
+      const cur = st.stageBox
+      if (!stageBox && !cur) return {}
+      if (
+        stageBox &&
+        cur &&
+        Math.abs(stageBox.x - cur.x) <= 2 &&
+        Math.abs(stageBox.y - cur.y) <= 2 &&
+        Math.abs(stageBox.w - cur.w) <= 2 &&
+        Math.abs(stageBox.h - cur.h) <= 2
+      )
+        return {}
+      return { stageBox }
+    }),
   setCameraFlight: (cameraFlight) => set({ cameraFlight }),
   holdMotion: (ms) => set((st) => ({ motionBusyUntil: Math.max(st.motionBusyUntil, performance.now() + ms) })),
   setShared: (shared) => set({ shared }),
@@ -183,6 +215,7 @@ export const useApp = create<AppState>((set) => ({
       timeMode: 'live',
       simTime: Date.now(),
       camera: { kind: 'overview' },
+      uiMode: 'dashboard',
       pin: undefined,
     }),
 }))

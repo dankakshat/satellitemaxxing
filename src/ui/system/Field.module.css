@@ -72,10 +72,10 @@
 }
 /* the search glyph is a mark, not text: it keeps the pre-AA tone */
 .leading {
-  color: var(--bone-3-mark, rgb(236 232 224 / 0.4));
+  color: var(--bone-3-mark, rgb(243 239 230 / 0.45));
 }
 .focused .leading {
-  color: var(--bone);
+  color: var(--signal);
 }
 .trailing {
   gap: 8px;
@@ -199,7 +199,8 @@
 .lineFocus {
   height: 2px;
   bottom: -0.5px;
-  background: var(--bone);
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal-soft);
   clip-path: inset(0 100% 0 0);
   transition: clip-path var(--d-sm) var(--ease-out);
 }
@@ -234,8 +235,9 @@
   top: 0;
   bottom: 0;
   inset-inline-start: 0;
-  width: 22%;
-  background: var(--bone-2);
+  width: 24%;
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal-soft);
   /* it travels along the reading */
   transform: translateX(calc(-100% * var(--dir-x)));
 }

@@ -12,7 +12,7 @@ import { palette } from '@/ui/system/palette'
 import { atmosphereFragment, atmosphereVertex } from './shaders/atmosphere'
 import { cloudsFragment, cloudsVertex } from './shaders/clouds'
 import { earthFallbackFragment, earthFragment, earthVertex } from './shaders/earth'
-import { glx } from './debugGl'
+import { glx } from './debugGl.ts'
 import { FRAME, useRuntime, type GlobeRuntime } from './runtime'
 import type { EarthTextures } from './textures'
 

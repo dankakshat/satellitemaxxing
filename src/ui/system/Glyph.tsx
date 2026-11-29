@@ -28,7 +28,17 @@ export type GlyphName =
   | 'share'
   | 'download'
   | 'search'
-  | 'cup' // a cup with steam: the maker's Buy Me a Coffee page
+  | 'cup' // a cup with steam
+  | 'home'
+  | 'chart'
+  | 'swap'
+  | 'grid'
+  | 'help'
+  | 'sun'
+  | 'settings'
+  | 'chevron-right'
+  | 'globe'
+  | 'layers'
 
 interface Props {
   name: GlyphName
@@ -134,6 +144,65 @@ export function Glyph({ name, size = 16, color = 'currentColor', className, titl
           <path d="M10.5 10.5l3.5 3.5" {...s} />
         </>
       )
+      break
+    case 'home':
+      body = <path d="M2.5 7.5 8 2.5l5.5 5v5.5a1 1 0 0 1-1 1h-3v-4h-3v4h-3a1 1 0 0 1-1-1z" {...s} strokeLinejoin="round" />
+      break
+    case 'chart':
+      body = <path d="M3 13V9.5M6.3 13V6M9.7 13V8M13 13V3.5" {...s} strokeWidth={1.3} strokeLinecap="round" />
+      break
+    case 'swap':
+      body = <path d="M3 5.5h10M10 3l3 2.5-3 2.5M13 10.5H3M6 8l-3 2.5L6 13" {...s} strokeLinecap="round" strokeLinejoin="round" />
+      break
+    case 'grid':
+      body = (
+        <>
+          <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" {...s} />
+          <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" {...s} />
+          <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" {...s} />
+          <rect x="9" y="9" width="4.5" height="4.5" rx="1" {...s} />
+        </>
+      )
+      break
+    case 'help':
+      body = (
+        <>
+          <circle cx="8" cy="8" r="5.8" {...s} />
+          <path d="M6.4 6.2a1.7 1.7 0 1 1 2.7 1.4c-.6.4-1.1.8-1.1 1.5" {...s} strokeLinecap="round" />
+          <circle cx="8" cy="11.4" r="0.7" {...f} />
+        </>
+      )
+      break
+    case 'sun':
+      body = (
+        <>
+          <circle cx="8" cy="8" r="3" {...s} />
+          <path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M12.4 3.6l-1 1M4.6 11.4l-1 1" {...s} strokeLinecap="round" />
+        </>
+      )
+      break
+    case 'settings':
+      body = (
+        <>
+          <circle cx="8" cy="8" r="2.2" {...s} />
+          <path d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1" {...s} strokeLinecap="round" />
+        </>
+      )
+      break
+    case 'chevron-right':
+      body = <path d="M6 3.5 10.5 8 6 12.5" {...s} strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" />
+      break
+    case 'globe':
+      body = (
+        <>
+          <circle cx="8" cy="8" r="5.5" {...s} />
+          <ellipse cx="8" cy="8" rx="2.6" ry="5.5" {...s} />
+          <path d="M2.6 8h10.8" {...s} />
+        </>
+      )
+      break
+    case 'layers':
+      body = <path d="M8 2.5 13.5 5.5 8 8.5 2.5 5.5Z M2.5 8.5 8 11.5l5.5-3 M2.5 11 8 14l5.5-3" {...s} strokeLinejoin="round" strokeLinecap="round" />
       break
   }
   return (

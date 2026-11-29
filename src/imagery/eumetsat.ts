@@ -116,6 +116,7 @@ export function eumetsatFrames(info: Pick<EumetsatFrameLayer, 'layer'>, { signal
     return found
   })
   // A shared load: stop waiting on abort without cancelling it for other callers.
+  frames.catch(() => undefined)
   return raceAbort(frames, signal)
 }
 

@@ -48,22 +48,22 @@ export const PLATE = 630
 
 /** Mirrors src/styles/tokens.css (satori and canvas have no CSS variables). */
 export const CARD_COLOR = {
-  ink0: '#07080A',
-  ink1: '#0C0E11',
-  bone: '#ECE8E0',
-  bone2: 'rgba(236,232,224,0.64)',
-  bone3: 'rgba(236,232,224,0.52)',
-  bone3Mark: 'rgba(236,232,224,0.40)',
-  bone4: 'rgba(236,232,224,0.18)',
-  line: 'rgba(236,232,224,0.10)',
-  lineStrong: 'rgba(236,232,224,0.22)',
-  signal: '#FF6A1A',
-  warn: '#E8C547',
-  /** Flat ink chip behind text on imagery (no blur, no shadow: DESIGN §1). */
-  chip: 'rgba(7,8,10,0.78)',
+  ink0: '#08090B',
+  ink1: '#101216',
+  bone: '#F3EFE6',
+  bone2: 'rgba(243,239,230,0.68)',
+  bone3: 'rgba(243,239,230,0.52)',
+  bone3Mark: 'rgba(243,239,230,0.40)',
+  bone4: 'rgba(243,239,230,0.18)',
+  line: 'rgba(243,239,230,0.10)',
+  lineStrong: 'rgba(243,239,230,0.22)',
+  signal: '#ECC93D',
+  warn: '#F2B830',
+  /** Dark smoked ink chip behind text on imagery. */
+  chip: 'rgba(10,11,14,0.82)',
   /** Clouded picture: an ink veil ≈ brightness(.55), identical in every renderer (satori has no filter). */
-  veil: 'rgba(7,8,10,0.45)',
-  hatch: 'rgba(236,232,224,0.14)',
+  veil: 'rgba(8,9,11,0.45)',
+  hatch: 'rgba(243,239,230,0.14)',
 } as const
 
 export type Tone = 'bone' | 'bone2' | 'bone3' | 'signal' | 'warn'

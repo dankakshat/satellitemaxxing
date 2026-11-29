@@ -43,10 +43,12 @@
 }
 /* The one primary action on the landing: appears only once there is something to act on. */
 .go {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background: var(--signal);
   color: var(--ink-0);
+  box-shadow: 0 0 14px rgb(236 201 61 / 0.28);
   animation: go-in var(--d-sm) var(--ease-out) both;
   transition: background-color var(--d-hover) var(--ease-out);
 }
@@ -88,10 +90,10 @@
 .list {
   --row-h: 56px;
   position: absolute;
-  z-index: 2;
-  top: calc(100% + 1px);
-  left: 0;
-  right: 0;
+  z-index: 35;
+  top: calc(100% + 8px);
+  left: -14px;
+  right: -14px;
   display: none;
   max-height: min(
     calc(5 * var(--row-h) + 1px),
@@ -100,9 +102,12 @@
   );
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--ink-1);
-  border: 1px solid var(--line-strong);
-  border-top: 0;
+  border-radius: 16px;
+  background: rgb(14 16 20 / 0.94);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 24px 54px -8px rgb(0 0 0 / 0.88);
   scrollbar-width: thin;
   scrollbar-color: var(--bone-4) transparent;
 }
@@ -150,7 +155,7 @@
   border-top: 0;
 }
 .active {
-  background: var(--ink-2);
+  background: rgb(236 201 61 / 0.08);
 }
 .active::before {
   content: '';
@@ -158,8 +163,8 @@
   inset-inline-start: 0;
   top: 0;
   bottom: 0;
-  width: 2px;
-  background: var(--bone);
+  width: 2.5px;
+  background: var(--signal);
 }
 .optText {
   display: grid;

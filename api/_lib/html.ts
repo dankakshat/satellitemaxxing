@@ -65,10 +65,10 @@ export function sharePageHtml(m: SharePageMeta): string {
 <title>${t}</title>
 <meta name="description" content="${d}">
 <link rel="canonical" href="${esc(m.canonical)}">
-<meta name="theme-color" content="#07080A">
+<meta name="theme-color" content="#0A0B0D">
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Watched">
+<meta property="og:site_name" content="satellitemaxxing">
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
 <meta property="og:url" content="${esc(m.canonical)}">
@@ -85,9 +85,9 @@ export function sharePageHtml(m: SharePageMeta): string {
 <meta http-equiv="refresh" content="0; url=${href}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-html,body{margin:0;height:100%;background:#07080A;color:#ECE8E0}
+html,body{margin:0;height:100%;background:#0A0B0D;color:#F3EFE6}
 body{display:flex;align-items:center;justify-content:center;font:11px/1.5 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
-a{color:#FF6A1A;text-decoration:none}
+a{color:#ECC93D;text-decoration:none}
 </style>
 </head>
 <body>

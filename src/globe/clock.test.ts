@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CLOCK_WRITE_INTERVAL_MS, createClock, MAX_FRAME_DT_S, stepClock, type ClockInput } from './clock'
+import { CLOCK_WRITE_INTERVAL_MS, createClock, MAX_FRAME_DT_S, stepClock, type ClockInput } from './clock.ts'
 
 const T0 = Date.UTC(2026, 10, 8, 12, 0, 0)
 

@@ -47,9 +47,9 @@ const SECTIONS = [
   { id: 'keys', index: '06' },
 ] as const
 
-/** The maker (credits and footer). */
-const MAKER_HANDLE = '@armaangupt0'
-const MAKER_URL = 'https://x.com/armaangupt0'
+/** Upstream open-source orbital engine attribution (MIT). */
+const MAKER_HANDLE = 'dev-Armaan/satellites'
+const MAKER_URL = 'https://github.com/dev-Armaan/satellites'
 const CELESTRAK_URL = 'https://celestrak.org/NORAD/elements/'
 
 type SectionId = (typeof SECTIONS)[number]['id']
@@ -307,7 +307,7 @@ export function AboutPage({ onClose }: { onClose: () => void }) {
               {/* The maker's thanks under the intro, where everyone who opens this page reads (owner, 2026-11-23); the
                   same words as the Support credit below. */}
               <Reveal as="p" className={s.support} delay={560} duration={720}>
-                <Glyph name="cup" size={14} className={s.supportMark} />
+                <Glyph name="reticle" size={14} className={s.supportMark} />
                 <span>
                   <AboutText parts={m.credits.support.text} href={SUPPORT_URL} onLink={() => track('support_click', { from: 'about_top' })} />
                 </span>

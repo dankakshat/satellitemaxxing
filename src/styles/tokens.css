@@ -1,32 +1,52 @@
-/* Watched design tokens — see docs/DESIGN.md. Never hard-code these values in components. */
+/* satellitemaxxing luxury obsidian & champagne-gold glassmorphic tokens */
 :root {
   color-scheme: dark;
 
-  /* ink */
-  --ink-0: #07080a;
-  --ink-1: #0c0e11;
-  --ink-2: #14171c;
-  --ink-3: #1c2027;
+  /* ink (obsidian studio depth) */
+  --ink-0: #060709;
+  --ink-1: #0e1014;
+  --ink-2: #17191f;
+  --ink-3: #21242d;
 
-  /* bone (warm off-white) */
-  --bone: #ece8e0;
-  --bone-2: rgb(236 232 224 / 0.64);
-  /* tertiary text and labels: .52 keeps mono labels at AA (4.8:1 on ink-0, DESIGN §9) */
-  --bone-3: rgb(236 232 224 / 0.52);
-  /* non-text marks only (ticks, inactive glyph strokes): the old .40 */
-  --bone-3-mark: rgb(236 232 224 / 0.4);
-  --bone-4: rgb(236 232 224 / 0.18);
-  --line: rgb(236 232 224 / 0.1);
-  --line-strong: rgb(236 232 224 / 0.22);
+  /* glassmorphic surfaces & specular rims */
+  --glass-bg: linear-gradient(155deg, rgb(28 30 37 / 0.82) 0%, rgb(14 16 20 / 0.90) 100%);
+  --glass-panel: rgb(18 20 25 / 0.80);
+  --glass-card: linear-gradient(180deg, rgb(38 41 50 / 0.56) 0%, rgb(17 19 24 / 0.82) 100%);
+  --glass-row: rgb(255 255 255 / 0.048);
+  --glass-row-hover: rgb(255 255 255 / 0.085);
+  --glass-border: rgb(255 255 255 / 0.085);
+  --glass-border-strong: rgb(255 255 255 / 0.16);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.10);
+  --glass-shadow: 0 28px 80px rgb(0 0 0 / 0.65), 0 8px 24px rgb(0 0 0 / 0.45);
+  --glass-blur: blur(26px) saturate(130%);
 
-  /* signal + secondary */
-  --signal: #ff6a1a;
-  --signal-hover: #ff8340;
-  --signal-2: rgb(255 106 26 / 0.22);
-  --signal-3: rgb(255 106 26 / 0.1);
+  /* bone (pearl off-white) */
+  --bone: #f3efe6;
+  --bone-2: rgb(243 239 230 / 0.68);
+  --bone-3: rgb(243 239 230 / 0.52);
+  --bone-3-mark: rgb(243 239 230 / 0.38);
+  --bone-4: rgb(243 239 230 / 0.18);
+  --line: rgb(255 255 255 / 0.085);
+  --line-strong: rgb(255 255 255 / 0.16);
+
+  /* signal (champagne racing gold) + secondary */
+  --signal: #ecc93d;
+  --signal-hover: #f5d85b;
+  --signal-2: rgb(236 201 61 / 0.22);
+  --signal-3: rgb(236 201 61 / 0.10);
+  --gold-border: rgb(236 201 61 / 0.48);
+  --gold-glow: 0 0 26px rgb(236 201 61 / 0.38);
   --ice: #a9c7d3;
   --ice-2: rgb(169 199 211 / 0.22);
-  --warn: #e8c547;
+  --warn: #f2b830;
+
+  /* luxury radii */
+  --r-shell: 26px;
+  --r-panel: 24px;
+  --r-card: 18px;
+  --r-row: 12px;
+  --r-badge: 10px;
+  --r-pill: 999px;
 
   /* type */
   --font-sans: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;

@@ -4,7 +4,9 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-overlay);
-  background: var(--ink-0);
+  background:
+    radial-gradient(60% 42% at 50% 0%, rgb(236 201 61 / 0.08), transparent 64%),
+    var(--ink-0);
   color: var(--bone);
   /* the ink curtain drops from the top (AboutPage.tsx lifts it away on close) */
   animation: about-in 360ms var(--ease-in-out) both;

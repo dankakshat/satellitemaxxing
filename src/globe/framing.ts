@@ -20,7 +20,7 @@
 import { PerspectiveCamera, Vector3 } from 'three'
 import { clamp, DEG, EARTH_RADIUS_KM, RAD } from '@/lib/geo'
 import { isStacked } from '@/lib/layout'
-import type { UiInsets } from '@/state/store'
+import type { StageBox, UiInsets } from '@/state/store'
 import type { Pass } from '@/types'
 import { applyPoseToCamera, createPose, makePose, type PoseSpec } from './cameraMath'
 
@@ -198,7 +198,14 @@ export function trackStableHeight(prev: StableHeight | null, width: number, heig
  * scroll only adds room under the globe instead of zooming it. The phone fov keeps the horizontal angle fixed
  * (fovFor), so the globe's pixel size depends on the width alone and the range doesn't move either.
  */
-export function overviewPose(vp: Viewport, insets: Insets, lat: number, lon: number, stableHeight?: number): PoseSpec {
+export function overviewPose(
+  vp: Viewport,
+  insets: Insets,
+  lat: number,
+  lon: number,
+  stableHeight?: number,
+  stageBox?: StageBox,
+): PoseSpec {
   const W = Math.max(1, vp.width)
   const H = Math.max(1, vp.height)
   if (isPhone(vp)) {
@@ -210,6 +217,14 @@ export function overviewPose(vp: Viewport, insets: Insets, lat: number, lon: num
     const dist = distanceForSpherePx(vp, HALO_R, haloD / 2)
     const cy = (f.y0 + y1) / 2
     return { lat, lon, headingDeg: 0, range: dist - 1, tilt: 0, shiftX: 0, shiftY: 1 - (2 * cy) / H }
+  }
+  if (stageBox && stageBox.w > 80 && stageBox.h > 80) {
+    // Bento podium mode: centre the planet + LEO halo inside the transparent podium aperture so it floats over the gold disc.
+    const cx = clamp(stageBox.x + stageBox.w / 2, 0, W)
+    const cy = clamp(stageBox.y + stageBox.h / 2, 0, H)
+    const haloRadiusPx = Math.max(48, Math.min(stageBox.w, stageBox.h) * 0.45)
+    const range = Math.max(0.6, distanceForSpherePx(vp, HALO_R, haloRadiusPx) - 1)
+    return { lat, lon, headingDeg: 0, range, tilt: 0, shiftX: (2 * cx) / W - 1, shiftY: 1 - (2 * cy) / H }
   }
 
   let fraction = 0.74
@@ -287,8 +302,26 @@ const PLACE_TILT = { stacked: 12 * DEG, desktop: 8 * DEG }
  * dock, the limb crosses the clock for ranges between ~0.8 and ~1.4, and closer than that is below the 4k
  * texture floor, so the range steps out until the limb passes left of / below the readout block.
  */
-export function placePose(vp: Viewport, insets: Insets, lat: number, lon: number, minRange = 0): PoseSpec {
+export function placePose(vp: Viewport, insets: Insets, lat: number, lon: number, minRange = 0, stageBox?: StageBox): PoseSpec {
+  const W = Math.max(1, vp.width)
+  const H = Math.max(1, vp.height)
   const stacked = isPhone(vp)
+  if (!stacked && stageBox && stageBox.w > 80 && stageBox.h > 80) {
+    // Bento podium mode: spin straight to the searched place while keeping the full sphere perched cleanly above the podium.
+    const cx = clamp(stageBox.x + stageBox.w / 2, 0, W)
+    const cy = clamp(stageBox.y + stageBox.h / 2, 0, H)
+    const stageR = Math.max(52, Math.min(stageBox.w, stageBox.h) * 0.46)
+    const range = Math.max(distanceForSpherePx(vp, 1.06, stageR) - 1, minRange)
+    return {
+      lat,
+      lon,
+      headingDeg: 0,
+      range,
+      tilt: PLACE_TILT.desktop,
+      shiftX: (2 * cx) / W - 1,
+      shiftY: 1 - (2 * cy) / H,
+    }
+  }
   const spec: PoseSpec = {
     lat,
     lon,

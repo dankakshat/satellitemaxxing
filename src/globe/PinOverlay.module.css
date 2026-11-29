@@ -51,10 +51,13 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 5px 0;
-  padding-inline-start: 12px;
-  background: var(--ink-1);
-  border: 1px solid var(--line-strong);
+  padding: 5px 6px 5px 12px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.72), inset 0 1px 0 var(--glass-highlight);
   animation: card-in var(--d-sm) var(--ease-out) both;
 }
 .anchor[data-side='left'] .card {

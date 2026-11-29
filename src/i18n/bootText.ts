@@ -39,7 +39,7 @@ export interface BootText {
 }
 
 export const BOOT_TEXT: Partial<Record<Locale, BootText>> = {
-  en: { loading: 'Loading Watched', slow: 'Slow connection, still loading', title: 'Watched · See every satellite that passed over you this week' },
+  en: { loading: 'Loading satellitemaxxing', slow: 'Slow connection, still loading', title: 'satellitemaxxing · See every satellite that passed over you this week' },
   es,
   fr,
   de,

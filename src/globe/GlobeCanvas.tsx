@@ -21,7 +21,7 @@ import { useApp } from '@/state/store'
 import { useMediaQuery } from '@/ui/system/media'
 import { palette } from '@/ui/system/palette'
 import { onContextRestored } from './contextLoss'
-import { activeGlSwitches, GL_DEBUG, GL_SWITCHES, glFixedDpr, glProbe, urlWithSwitches } from './debugGl'
+import { activeGlSwitches, GL_DEBUG, GL_SWITCHES, glFixedDpr, glProbe, urlWithSwitches } from './debugGl.ts'
 import { GlobeOverlay } from './GlobeOverlay'
 import { PinOverlay } from './PinOverlay'
 import { detectMobile, dprLevels, prefersReducedMotion, provisionalTier } from './quality'
@@ -30,7 +30,7 @@ import { GlobeScene } from './Scene'
 import s from './GlobeCanvas.module.css'
 
 /** The `?debug=gl` panel: its own chunk, never fetched outside debug mode. */
-const DebugGl = lazy(() => import('./DebugGl'))
+const DebugGl = lazy(() => import('./DebugGl.tsx'))
 const GL_ACTIVE = activeGlSwitches()
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')

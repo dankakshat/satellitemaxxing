@@ -16,7 +16,7 @@ import { ShaderMaterial, UnsignedByteType, type WebGLRenderTarget, type WebGLRen
 import { useEffect, useMemo, useRef } from 'react'
 import { UI_ENTRANCE_EVENT } from '@/lib/uiEvents'
 import { HalfFloatType, Vector2 } from 'three'
-import { GL_DEBUG, glProbe, glx } from './debugGl'
+import { GL_DEBUG, glProbe, glx } from './debugGl.ts'
 import { msaaFor } from './quality'
 import { useRuntime } from './runtime'
 import { ToneShoulderEffect } from './toneShoulder'

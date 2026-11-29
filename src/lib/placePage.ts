@@ -21,12 +21,12 @@ export const PLACE_PREFIX = '/place'
 export const PLACE_PAGE_ID = 'place-page'
 
 /** The <title> of the landing, and of every address that is not a place's. index.html says the same (src/seo/pages.test.ts). */
-export const HOME_TITLE = 'Watched · See every satellite that passed over you this week'
+export const HOME_TITLE = 'satellitemaxxing · See every satellite that passed over you this week'
 export const HOME_DESCRIPTION =
   'Enter any place on Earth. See every satellite that passed over it in the last 7 days, and the actual pictures they took. Free, no sign-up.'
 
 /** A place's <title>: the name first (a tab, a search result), then what the page holds. */
-export const pageTitle = (label: string) => `${label}: this week’s satellite images and passes · Watched`
+export const pageTitle = (label: string) => `${label}: this week’s satellite images and passes · satellitemaxxing`
 
 export interface PagePlace {
   /** The page's own path, `/place/<slug>` */

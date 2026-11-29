@@ -56,7 +56,7 @@ export interface HeadWords {
 const SHOWS_PLACE: readonly Phase[] = ['computing', 'results', 'error']
 
 /** A place's title in a language other than English: its name and the brand. */
-export const plainPlaceTitle = (label: string) => `${label} · Watched`
+export const plainPlaceTitle = (label: string) => `${label} · satellitemaxxing`
 
 /**
  * The head for `place` in `phase`. `opening` is the place of the place page being loaded, as its report will hold it:

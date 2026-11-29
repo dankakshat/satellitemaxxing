@@ -115,11 +115,14 @@ export function parseLandmarks(text: string): LocalPlace[] {
 
 const files = /* @__PURE__ */ new Lru<string, Promise<LocalPlace[] | null>>(48)
 
+const WIN_SAFE_SHARDS: Record<string, string> = { 's/con.txt': 's/_con.txt', 's/prn.txt': 's/_prn.txt' }
+
 /** A file's places, or null if it doesn't exist. */
 function load(path: string, signal?: AbortSignal): Promise<LocalPlace[] | null> {
   let p = files.get(path)
   if (!p) {
-    p = fetch(`${BASE}/${path}`).then(async (res) => {
+    const safePath = WIN_SAFE_SHARDS[path] ?? path
+    p = fetch(`${BASE}/${safePath}`).then(async (res) => {
       if (res.status === 404) return null // no such file: remembered, not asked again
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`)
       const text = await res.text()

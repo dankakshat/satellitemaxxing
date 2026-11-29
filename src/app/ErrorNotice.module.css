@@ -2,15 +2,19 @@
    on to frame the globe beside it. */
 .wrap {
   position: absolute;
-  inset-inline-start: calc(var(--bezel-inset) + var(--margin));
+  inset-inline-start: calc(var(--bezel-inset) + var(--margin) + 56px);
   bottom: calc(var(--bezel-inset) + 72px);
   max-width: 420px;
   display: grid;
   gap: 14px;
   padding: 20px;
-  background: var(--ink-1);
-  border: 1px solid var(--line-strong);
-  border-inline-start: 2px solid var(--warn);
+  border-radius: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  border-inline-start: 3px solid var(--warn);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
   animation: fault-in var(--d-md) var(--ease-out) both;
 }
 .msg {

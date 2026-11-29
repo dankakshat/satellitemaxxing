@@ -73,7 +73,7 @@ describe('the tab title of a place page', () => {
   it('names a curated place in the page’s language from the first frame, as its report will', async () => {
     const { titles, openReport } = await bootPage(GIZA, 'fr', async () => (await import('@/i18n/fr/index')).default)
     openReport()
-    expect(titles).toEqual(['Pyramides de Gizeh · Watched'])
+    expect(titles).toEqual(['Pyramides de Gizeh · satellitemaxxing'])
   })
 
   it('names a place in a language with a table only once the table is in: Москва, never Moscow first', async () => {
@@ -83,7 +83,7 @@ describe('the tab title of a place page', () => {
     ru.arrive()
     await new Promise((r) => setTimeout(r, 0))
     openReport()
-    expect(titles).toEqual(['Москва · Watched'])
+    expect(titles).toEqual(['Москва · satellitemaxxing'])
   })
 
   it('names it by its label, once and for good, when the table is kept out (a name was shown without it)', async () => {
@@ -94,14 +94,14 @@ describe('the tab title of a place page', () => {
     await shownByPage() // the report shows Moscow as it came: the table is late now
     ru.arrive()
     await new Promise((r) => setTimeout(r, 0))
-    expect(titles).toEqual(['Moscow · Watched'])
+    expect(titles).toEqual(['Moscow · satellitemaxxing'])
   })
 
   it('names a curated place at once in a language with a table, its table on its way or never coming', async () => {
     const ru = await russianWaiting()
     const { titles, openReport } = await bootPage(GIZA, 'ru', async () => ru.bundle)
     openReport()
-    expect(titles).toEqual(['Пирамиды Гизы · Watched']) // the 'places' copy names it: no table to wait for
+    expect(titles).toEqual(['Пирамиды Гизы · satellitemaxxing']) // the 'places' copy names it: no table to wait for
   })
 
   it('renames a curated place in the tab as the results do when the language changes', async () => {
@@ -109,7 +109,7 @@ describe('the tab title of a place page', () => {
     const { titles, openReport, runtime } = await bootPage(GIZA, 'fr', fr)
     openReport()
     runtime.setBundleForTests('de', (await import('@/i18n/de/index')).default)
-    expect(titles).toEqual(['Pyramides de Gizeh · Watched', 'Pyramiden von Gizeh · Watched'])
+    expect(titles).toEqual(['Pyramides de Gizeh · satellitemaxxing', 'Pyramiden von Gizeh · satellitemaxxing'])
   })
 
   it('names a curated place in English by its English name after a switch to English', async () => {
@@ -118,8 +118,8 @@ describe('the tab title of a place page', () => {
     openReport()
     runtime.setBundleForTests('en', null)
     expect(titles).toEqual([
-      'Pyramides de Gizeh · Watched',
-      'Pyramids of Giza: this week’s satellite images and passes · Watched',
+      'Pyramides de Gizeh · satellitemaxxing',
+      'Pyramids of Giza: this week’s satellite images and passes · satellitemaxxing',
     ])
   })
 })

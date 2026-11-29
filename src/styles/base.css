@@ -11,6 +11,9 @@ body,
 }
 html {
   background: var(--ink-0);
+  background-image:
+    radial-gradient(62% 48% at 50% 42%, rgb(40 44 54 / 0.34), transparent 72%),
+    radial-gradient(48% 36% at 50% 88%, rgb(236 201 61 / 0.08), transparent 72%);
   color: var(--bone);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

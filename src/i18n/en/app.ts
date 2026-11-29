@@ -21,7 +21,7 @@ export default ns('app', {
    * Every other language keeps the landing's hero line without its full stop. src/app/head.ts sets it, and a place's
    * title while one is on screen.
    */
-  documentTitle: 'Watched · See every satellite that passed over you this week',
+  documentTitle: 'satellitemaxxing · See every satellite that passed over you this week',
 
   /**
    * The fault notice (a search or the orbit catalog failed): a card over the globe, bottom left (420 px wide; full

@@ -118,7 +118,7 @@ export default ns('share', {
   // ── File names (lowercase ASCII words and hyphens: they travel through every app and file system) ────────────────
 
   /** The PNG of a pass: the satellite and place as slugs ("sentinel-2c", "waterloo"), and the UTC day ("2026-11-01") */
-  pngName: (sat: string, place: string, day: string) => `watched-${sat}-${place}-${day}.png`,
+  pngName: (sat: string, place: string, day: string) => `satellitemaxxing-${sat}-${place}-${day}.png`,
   /** The PNG of a week: the place as a slug and the week's last UTC day */
-  weekPngName: (place: string, day: string) => `watched-${place}-week-${day}.png`,
+  weekPngName: (place: string, day: string) => `satellitemaxxing-${place}-week-${day}.png`,
 })

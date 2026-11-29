@@ -13,7 +13,7 @@ import { blockerNames } from './scripts/blockerNames.ts'
  * preview never presents itself as the site. A fork sets its own (docs/SELF-HOSTING.md).
  */
 function siteOrigin(env: Record<string, string>): string {
-  return (env.VITE_SITE_ORIGIN || 'https://www.watched.earth').replace(/\/+$/, '')
+  return (env.VITE_SITE_ORIGIN || 'https://satellitemaxxing.app').replace(/\/+$/, '')
 }
 
 /** SGP4 and the engine modules over it: needed by the globe and the report engine, never by the first screen. */
@@ -196,7 +196,7 @@ function withLocaleBoot(html: string, preload: Record<string, string[]> | undefi
     `if(b){b.setAttribute('aria-label',e.loading);var n=b.querySelector('.bs-note');if(n)n.textContent=e.slow}` +
     // The title is the landing's: a place page keeps its own until the app names the place (src/app/head.ts).
     `if(location.pathname.indexOf(${json(`${PLACE_PREFIX}/`)})!==0)document.title=e.title})(${json(text)})</script>`
-  const charset = /<meta charset="UTF-8" \/>\n/
+  const charset = /<meta charset="UTF-8" \/>\r?\n/
   if (!charset.test(html) || !html.includes('<!-- boot-text -->')) throw new Error('index.html: missing <meta charset> or <!-- boot-text -->')
   return html.replace(charset, (m) => `${m}    ${boot}\n`).replace('<!-- boot-text -->', words)
 }

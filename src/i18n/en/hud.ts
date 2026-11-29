@@ -34,8 +34,8 @@ export default ns('hud', {
   sourceLink: 'Open source',
   /** Its accessible name: the words above, first and unchanged, then where the link goes ("GitHub" as it is) */
   sourceLinkLabel: 'Open source: the code on GitHub',
-  /** The wordmark's link to the landing (aria only). Keep the brand "Watched" as it is */
-  home: 'Watched, home',
+  /** The wordmark's link to the landing (aria only). */
+  home: 'satellitemaxxing, home',
   /** The corner groups' accessible names (aria only) */
   regionTime: 'Time',
   regionCatalog: 'Orbit catalog',

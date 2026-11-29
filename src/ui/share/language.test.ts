@@ -121,7 +121,7 @@ describe('the share page speaks the link’s language', () => {
     expect(de).toMatch(/<meta property="og:image" content="https:\/\/www\.watched\.earth\/api\/og\?v=\d+&#38;l=de">/)
     const en = await (await handle(new Request('https://www.watched.earth/api/s?id=bad!', UA))).text()
     expect(en).toContain('<meta property="og:image" content="https://www.watched.earth/og-default.png">')
-    expect(en).toContain('<p>Opening <a href="/">Watched</a></p>')
+    expect(en).toContain('<p>Opening <a href="/">satellitemaxxing</a></p>')
   })
 })
 

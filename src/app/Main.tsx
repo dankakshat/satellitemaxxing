@@ -18,8 +18,11 @@ import { homePath } from '@/lib/placePage'
 import { useApp, type Phase } from '@/state/store'
 import type { Place } from '@/types'
 import type { ResultsViewProps } from '@/ui/results'
-import { Hud } from '@/ui/hud'
+import { Dock, GlobeBar, Hud } from '@/ui/hud'
 import { Landing } from '@/ui/landing'
+import { localizedPlace } from '@/ui/landing/curated'
+import { curatedPlace, surprisePlace } from '@/ui/landing/places'
+import { useTimelapseUi } from '@/state/timelapse'
 import { prefersReducedMotion } from '@/ui/system'
 import { exitBootCurtain } from './bootCurtain'
 import { chunk, requestChunk, type Chunk } from './chunks'
@@ -104,20 +107,78 @@ const GlobeSlot = memo(function GlobeSlot({ View }: { View: GlobeView }) {
   return <View className={s.scene} onPinSearch={searchFromPin} />
 })
 /** "Search here" on a pin dropped on the globe (globe/PinOverlay.tsx). */
-const searchFromPin = (p: Place) => void runReport(p)
+const searchFromPin = (p: Place) => {
+  useApp.getState().setUiMode('dashboard')
+  void runReport(p)
+}
 const searchFromPanel = (p: Place) => void runReport(p)
-const searchFromLanding = (p: Place) => void runReport(p)
+const searchFromLanding = (p: Place) => {
+  useApp.getState().setUiMode('dashboard')
+  void runReport(p)
+}
 const ResultsSlot = memo(function ResultsSlot({ View }: { View: ComponentType<ResultsViewProps> }) {
   return <View onBack={resetToLanding} onRetry={retryReport} onSearch={searchFromPanel} />
 })
 const closeAbout = () => useApp.getState().setAboutOpen(false)
+/** Back out of a pass to the list (as the panel's "All passes"): live time, the camera back on the place. */
+function closePass() {
+  const st = useApp.getState()
+  st.selectPass(undefined)
+  st.setTimeMode('live')
+  st.setSimTime(Date.now())
+  if (st.place) st.setCamera({ kind: 'place', lat: st.place.lat, lon: st.place.lon })
+}
 /** The HUD's wordmark: back to the landing from a search (as "New search" / Esc do); on the landing it clears a pin. */
 function goHome() {
   const st = useApp.getState()
   if (st.phase === 'boot') return
   if (st.aboutOpen) st.setAboutOpen(false)
+  useTimelapseUi.getState().close()
+  st.setUiMode('dashboard')
   if (st.phase === 'results' || st.phase === 'computing' || st.phase === 'error') resetToLanding()
   else if (st.pin) st.setPin(undefined)
+}
+/** Left dock Home: returns cleanly to the Luxury Bento Dashboard (preserving any active search). */
+function openDashboard() {
+  const st = useApp.getState()
+  if (st.phase === 'boot') return
+  if (st.aboutOpen) st.setAboutOpen(false)
+  useTimelapseUi.getState().close()
+  if (st.phase === 'results' && st.selectedPassId) closePass()
+  st.setUiMode('dashboard')
+}
+/** Left dock Passes: opens docked Passes & Timeline panel, or launches a live spotlight scan from idle. */
+function openPasses() {
+  const st = useApp.getState()
+  if (st.phase === 'boot') return
+  if (st.aboutOpen) st.setAboutOpen(false)
+  useTimelapseUi.getState().close()
+  st.setUiMode('passes')
+  if (st.phase === 'idle') void runReport(localizedPlace(surprisePlace(st.place)))
+}
+/** Left dock 3D Globe: clears large panels for an unobstructed full-screen interactive Earth stage. */
+function openGlobe() {
+  const st = useApp.getState()
+  if (st.phase === 'boot') return
+  if (st.aboutOpen) st.setAboutOpen(false)
+  useTimelapseUi.getState().close()
+  if (st.phase === 'results' && st.selectedPassId) closePass()
+  st.setUiMode('globe')
+}
+/** Left dock Gallery / Time-Lapse: opens multi-year Sentinel time-lapse when results are open, or starts Palm Jumeirah scan. */
+function openGallery() {
+  const st = useApp.getState()
+  if (st.phase === 'boot') return
+  if (st.aboutOpen) st.setAboutOpen(false)
+  if (st.phase === 'results' && st.report) {
+    st.setUiMode('passes')
+    useTimelapseUi.getState().show('results')
+    return
+  }
+  if (st.phase === 'idle') {
+    st.setUiMode('passes')
+    void runReport(localizedPlace(curatedPlace('palmJumeirah')))
+  }
 }
 /** The address bar for what is on screen now (the back stack calls it when its own history move lands). */
 function writeUrlNow() {
@@ -126,14 +187,6 @@ function writeUrlNow() {
   // The landing: a clean address, except a share link the visitor hasn't moved on from (?s=: it may still open, or a
   // reload may find it). From the controller's state, not the address: after their own search the landing is clean.
   else if (st.phase === 'idle' && !isShareUnresolved()) history.replaceState(history.state, '', homePath(location.pathname))
-}
-/** Back out of a pass to the list (as the panel's "All passes"): live time, the camera back on the place. */
-function closePass() {
-  const st = useApp.getState()
-  st.selectPass(undefined)
-  st.setTimeMode('live')
-  st.setSimTime(Date.now())
-  if (st.place) st.setCamera({ kind: 'place', lat: st.place.lat, lon: st.place.lon })
 }
 
 /**
@@ -151,6 +204,7 @@ function enterDelayAfter(prev: Phase): number {
 
 export default function Main() {
   const phase = useApp((st) => st.phase)
+  const uiMode = useApp((st) => st.uiMode)
   const error = useApp((st) => st.error)
   const about = useApp((st) => st.aboutOpen)
 
@@ -240,7 +294,9 @@ export default function Main() {
       if (e.key === 'Escape') {
         if (typing) return
         const st = useApp.getState()
+        if (st.uiMode === 'globe') return st.setUiMode('dashboard')
         if (st.selectedPassId) return st.selectPass(undefined)
+        if (st.uiMode === 'passes' && (st.phase === 'results' || st.phase === 'computing')) return st.setUiMode('dashboard')
         if (st.phase === 'results' || st.phase === 'computing' || st.phase === 'error') resetToLanding()
       } else if (!typing && (e.key === '?' || e.key === '\u061f')) {
         openAbout()
@@ -272,12 +328,26 @@ export default function Main() {
     <div className={s.root}>
       {GlobeCanvas ? <GlobeSlot View={GlobeCanvas} /> : null}
       <div className={s.layer}>
-        {(phase === 'idle' || phase === 'locating') && <Landing onSubmit={searchFromLanding} enterDelay={enterDelay.current} />}
+        {(phase === 'idle' || phase === 'locating') && uiMode !== 'globe' && (
+          <Landing onSubmit={searchFromLanding} enterDelay={enterDelay.current} />
+        )}
         {/* One persistent panel from computing through results (decision #10): the same instance survives the phase change. */}
         {panel && panelReady && ResultsView ? <ResultsSlot key="results" View={ResultsView} /> : null}
         {phase === 'error' && <ErrorNotice message={error} onRetry={retryReport} onBack={resetToLanding} />}
       </div>
       <Hud onAbout={openAbout} onHome={goHome} />
+      {phase !== 'boot' && !about ? (
+        <Dock
+          onDashboard={openDashboard}
+          onPasses={openPasses}
+          onGlobe={openGlobe}
+          onGallery={openGallery}
+          onAbout={openAbout}
+        />
+      ) : null}
+      {phase !== 'boot' && uiMode === 'globe' && !about ? (
+        <GlobeBar onDashboard={openDashboard} onPasses={openPasses} />
+      ) : null}
       {/* On <body>, beside the photo viewer: About ("?") opened over the viewer paints over it (CR-7). The root is
           position: fixed, a stacking context of its own, so a z-index inside it never reaches above the viewer. */}
       {about && AboutPage ? createPortal(<AboutPage onClose={closeAbout} />, document.body) : null}

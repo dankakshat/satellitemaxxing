@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { coverPinKey, pinCover, pinnedOrder } from './gallery'
+import { coverPinKey, pinCover, pinnedOrder } from './gallery.ts'
 
 const ph = (...keys: string[]) => keys.map((key) => ({ key }))
 const keys = (a: { key: string }[]) => a.map((p) => p.key)

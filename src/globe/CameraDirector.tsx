@@ -189,6 +189,11 @@ function focusOf(acq: AcqState, place: { lat: number; lon: number }) {
   return _focus
 }
 
+const stageKeyOf = (b?: AppState['stageBox']) =>
+  b && b.w > 80 && b.h > 80
+    ? `${Math.round(b.x / 4)},${Math.round(b.y / 4)},${Math.round(b.w / 4)},${Math.round(b.h / 4)}`
+    : ''
+
 function targetFor(
   intent: CameraIntent,
   st: AppState,
@@ -203,9 +208,9 @@ function targetFor(
 ): PoseSpec | null {
   switch (intent.kind) {
     case 'overview':
-      return overviewPose(vp, insets, overviewAt.lat, overviewAt.lon, stableHeight)
+      return overviewPose(vp, insets, overviewAt.lat, overviewAt.lon, stableHeight, st.stageBox)
     case 'place':
-      return placePose(vp, insets, intent.lat, intent.lon, floor)
+      return placePose(vp, insets, intent.lat, intent.lon, floor, st.stageBox)
     case 'pass': {
       const pass = st.report?.passes.find((p) => p.id === intent.passId) ?? selectSelectedPass(st)
       const place = st.report?.place ?? st.place
@@ -289,6 +294,7 @@ export function CameraDirector() {
     level: '' as TextureLevel | '',
     insetsKey: -1,
     insetsAt: 0,
+    stageKey: '',
     rangeDirty: false,
     /** Range re-frame in progress outside a flight: s.target.range follows it (log-space) */
     rangeMove: null as RangeCurve | null,
@@ -403,6 +409,9 @@ export function CameraDirector() {
       s.insetsAt = now
       s.rangeDirty = true
     }
+    const sk = stageKeyOf(store.stageBox)
+    const stageChanged = sk !== s.stageKey
+    if (stageChanged) s.stageKey = sk
     const vpChanged = vp.width !== s.vpW || vp.height !== s.vpH
     // Browser chrome (toolbars on scroll): the same width, a small height change. The overview keeps its framing.
     const chromeOnly = vpChanged && vp.width === s.vpW && Math.abs(vp.height - s.vpH) < TOOLBAR_SLACK_PX
@@ -414,6 +423,7 @@ export function CameraDirector() {
       intent !== s.intent ||
       store.report !== s.report ||
       vpChanged ||
+      stageChanged ||
       level !== s.level ||
       settledInsets ||
       intent.kind === 'satellite' ||
@@ -480,10 +490,15 @@ export function CameraDirector() {
     }
     const spec = s.spec
 
-    // Lens shift wanted right now: the exact free rect (no quantisation) for subjects; the overview spec's own.
+    // Lens shift wanted right now: podium stage when active on desktop overview/place, else the exact free rect.
     let wantX = spec?.shiftX ?? 0
     let wantY = spec?.shiftY ?? 0
-    if (intent.kind !== 'overview') {
+    const podiumActive = !phone && store.stageBox && store.stageBox.w > 80 && store.stageBox.h > 80 && (intent.kind === 'overview' || intent.kind === 'place')
+    if (podiumActive && store.stageBox) {
+      const sb = store.stageBox
+      wantX = (2 * (sb.x + sb.w / 2)) / Math.max(1, vp.width) - 1
+      wantY = 1 - (2 * (sb.y + sb.h / 2)) / Math.max(1, vp.height)
+    } else if (intent.kind !== 'overview') {
       const f = freeRect(vp, insets, tmp.free)
       wantX = (f.x0 + f.x1) / Math.max(1, vp.width) - 1
       wantY = 1 - (f.y0 + f.y1) / Math.max(1, vp.height)

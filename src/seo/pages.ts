@@ -43,7 +43,7 @@ const HOME_SOCIAL = {
   imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Something watched you this week. Enter any place on Earth.',
 }
 
-const siteNode = (origin: string) => ({ '@type': 'WebSite', '@id': `${origin}/#site`, url: `${origin}/`, name: 'Watched', description: HOME_DESCRIPTION, inLanguage: 'en' })
+const siteNode = (origin: string) => ({ '@type': 'WebSite', '@id': `${origin}/#site`, url: `${origin}/`, name: 'satellitemaxxing', description: HOME_DESCRIPTION, inLanguage: 'en' })
 
 export function homeMeta(origin: string): HeadMeta {
   return {
@@ -56,7 +56,7 @@ export function homeMeta(origin: string): HeadMeta {
       {
         '@type': 'WebApplication',
         '@id': `${origin}/#app`,
-        name: 'Watched',
+        name: 'satellitemaxxing',
         url: `${origin}/`,
         description: HOME_DESCRIPTION,
         applicationCategory: 'EducationalApplication',
@@ -106,7 +106,7 @@ export function placeMeta(origin: string, place: SeoPlace, social: PlaceSocial):
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Watched', item: `${origin}/` },
+          { '@type': 'ListItem', position: 1, name: 'satellitemaxxing', item: `${origin}/` },
           { '@type': 'ListItem', position: 2, name: 'Places', item: `${origin}${PLACE_PREFIX}` },
           { '@type': 'ListItem', position: 3, name: place.label },
         ],
@@ -124,7 +124,7 @@ export function headTags(m: HeadMeta): string {
     // A search result may show the card or a photo at full width (a preview host is still noindex, by its header).
     `<meta name="robots" content="max-image-preview:large" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Watched" />`,
+    `<meta property="og:site_name" content="satellitemaxxing" />`,
     `<meta property="og:title" content="${esc(m.social.title)}" />`,
     `<meta property="og:description" content="${esc(m.social.description)}" />`,
     `<meta property="og:url" content="${esc(m.canonical)}" />`,
@@ -184,9 +184,9 @@ export function coordinates(lat: number, lon: number): string {
 /** The landing, for a reader that runs no JavaScript. `featured` are the places it links to by name. */
 export function homeFallback(featured: readonly SeoPlace[]): string {
   return `<main class="doc"><div class="doc-col">
-<noscript><p class="doc-note">Watched computes satellite passes in your browser, so it needs JavaScript. This page says what it does.</p></noscript>
+<noscript><p class="doc-note">satellitemaxxing computes satellite passes in your browser, so it needs JavaScript. This page says what it does.</p></noscript>
 <h1>Something watched you this week.</h1>
-<p>Enter any place on Earth. Watched shows every satellite that passed over it in the last 7 days, and the actual pictures they took. Free, no sign-up. The orbit maths runs in your browser.</p>
+<p>Enter any place on Earth. satellitemaxxing shows every satellite that passed over it in the last 7 days, and the actual pictures they took. Free, no sign-up. The orbit maths runs in your browser.</p>
 <h2>What it does</h2>
 <ul>
 <li>Finds the passes. Your browser replays the week’s orbits for about 400 imaging, weather, radar and crewed satellites and notes every time one could see your spot.</li>
@@ -207,8 +207,8 @@ ${linkList(featured)}
 /** A place page, for a reader that runs no JavaScript. `near` are the pages nearest it. */
 export function placeFallback(place: SeoPlace, near: readonly SeoPlace[]): string {
   return `<main class="doc"><div class="doc-col">
-<noscript><p class="doc-note">Watched computes satellite passes in your browser, so it needs JavaScript. This page says what it shows for this place.</p></noscript>
-<p class="doc-crumbs">${link('/', 'Watched')} / ${link(PLACE_PREFIX, 'Places')}</p>
+<noscript><p class="doc-note">satellitemaxxing computes satellite passes in your browser, so it needs JavaScript. This page says what it shows for this place.</p></noscript>
+<p class="doc-crumbs">${link('/', 'satellitemaxxing')} / ${link(PLACE_PREFIX, 'Places')}</p>
 <h1>${esc(place.label)}: this week’s satellite images and passes</h1>
 <p>Every satellite that passed over ${esc(fullName(place))} in the last 7 days, and the actual pictures they took. The page computes the week’s passes in your browser when it opens, then finds the images in the public archives: Sentinel-2 and Landsat photos, Sentinel-1 radar, and NASA’s and EUMETSAT’s weather imagery.</p>
 <p class="doc-meta">${esc(coordinates(place.lat, place.lon))}</p>
@@ -259,8 +259,8 @@ export interface Directory {
   countryName: (cc: string) => string
 }
 
-export const DIRECTORY_TITLE = 'Places · Watched'
-export const DIRECTORY_DESCRIPTION = 'Cities and landmarks with a page on Watched: every satellite that passed over each one in the last 7 days, and the actual pictures they took.'
+export const DIRECTORY_TITLE = 'Places · satellitemaxxing'
+export const DIRECTORY_DESCRIPTION = 'Cities and landmarks with a page on satellitemaxxing: every satellite that passed over each one in the last 7 days, and the actual pictures they took.'
 
 export function directoryPage(d: Directory): string {
   const url = `${d.origin}${PLACE_PREFIX}`
@@ -287,13 +287,13 @@ export function directoryPage(d: Directory): string {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#07080A" />
+    <meta name="theme-color" content="#0A0B0D" />
     <title>${esc(DIRECTORY_TITLE)}</title>
     <meta name="description" content="${esc(DIRECTORY_DESCRIPTION)}" />
     <link rel="canonical" href="${esc(url)}" />
     <meta name="robots" content="max-image-preview:large" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Watched" />
+    <meta property="og:site_name" content="satellitemaxxing" />
     <meta property="og:title" content="${esc(DIRECTORY_TITLE)}" />
     <meta property="og:description" content="${esc(DIRECTORY_DESCRIPTION)}" />
     <meta property="og:url" content="${esc(url)}" />
@@ -305,7 +305,7 @@ ${d.stylesheets.map((href) => `    <link rel="stylesheet" href="${esc(href)}" />
   </head>
   <body class="doc-page">
     <main class="doc"><div class="doc-col doc-wide">
-<p class="doc-crumbs">${link('/', 'Watched')}</p>
+<p class="doc-crumbs">${link('/', 'satellitemaxxing')}</p>
 <h1>Places</h1>
 <p>Each of these has a page that opens straight on it: every satellite that passed over it in the last 7 days, and the actual pictures they took. Anywhere else on Earth, ${link('/', 'search for it')} or drop a pin on the globe.</p>
 ${section('Landmarks', landmarks)}

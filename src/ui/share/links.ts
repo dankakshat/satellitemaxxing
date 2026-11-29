@@ -115,8 +115,8 @@ export interface PostTextInput {
   cloud?: { pct?: number; spot?: string }
 }
 
-/** The X handle every post credits (never translated). */
-const CREDIT_HANDLE = '@armaangupt0'
+/** The brand handle every post credits (never translated). */
+const CREDIT_HANDLE = 'satellitemaxxing'
 /** The credit every post ends with, on its own line just before the link (R3-14), as English says it. */
 export const POST_CREDIT = enShare.credit(CREDIT_HANDLE)
 

@@ -75,6 +75,8 @@
 .filter {
   display: inline-flex;
   border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
   /* Never narrower than its segments: squeezed, the last one's word left its box (the bar's rules below make room). */
   flex: none;
 }
@@ -151,6 +153,7 @@
   justify-content: center;
   width: 32px;
   height: 28px;
+  border-radius: 8px;
   border: 1px solid var(--line);
   color: var(--bone-2);
   transition:

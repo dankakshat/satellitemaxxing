@@ -10,9 +10,9 @@
  * or its own link pressed; a press of the link anywhere else does not end it). localStorage `watched.colophon`; where
  * storage throws (a private window), this tab's memory only. The rules that read it are in src/ui/results/Colophon.tsx (the bar) and src/ui/landing/Landing.tsx.
  */
-export const SUPPORT_URL = 'https://buymeacoffee.com/armaangupt0'
+export const SUPPORT_URL = 'https://github.com/dev-Armaan/satellites'
 
-const STORE_KEY = 'watched.colophon'
+const STORE_KEY = 'satellitemaxxing.colophon'
 
 export interface AskState {
   /** Overviews this browser has shown (places and windows) */

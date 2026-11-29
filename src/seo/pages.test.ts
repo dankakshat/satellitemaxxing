@@ -10,10 +10,13 @@ const EIFFEL: SeoPlace = { slug: 'eiffel-tower', label: 'Eiffel Tower', sublabel
 const LONDON: SeoPlace = { slug: 'london', label: 'London', sublabel: 'England, United Kingdom', lat: 51.509, lon: -0.126, cc: 'gb', kind: 'city', p: 139 }
 const LONDON_ON: SeoPlace = { slug: 'london-ontario', label: 'London', sublabel: 'Ontario, Canada', lat: 42.983, lon: -81.233, cc: 'ca', kind: 'city', p: 113 }
 const SOCIAL = { title: 'What watched Paris this week', description: 'Every satellite…', image: `${ORIGIN}/api/og?kind=place&place=Paris&lat=48.85&lon=2.35&v=5`, imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai' }
-const TEMPLATE = indexHtml.replaceAll('__SITE_ORIGIN__', ORIGIN)
+const TEMPLATE = indexHtml.replace(/\r\n/g, '\n').replaceAll('__SITE_ORIGIN__', ORIGIN)
 
 /** What is between the head markers. */
-const headOf = (html: string) => html.slice(html.indexOf(HEAD_OPEN) + HEAD_OPEN.length, html.indexOf(HEAD_CLOSE)).trim()
+const headOf = (html: string) => {
+  const norm = html.replace(/\r\n/g, '\n')
+  return norm.slice(norm.indexOf(HEAD_OPEN) + HEAD_OPEN.length, norm.indexOf(HEAD_CLOSE)).trim()
+}
 
 describe('index.html', () => {
   it('carries the landing\'s head exactly as the generator writes it', () => {
@@ -31,7 +34,7 @@ describe('a place page', () => {
 
   it('is the app\'s own page with the place\'s title, description and canonical link', () => {
     const head = headOf(html)
-    expect(head).toContain('<title>Paris: this week’s satellite images and passes · Watched</title>')
+    expect(head).toContain('<title>Paris: this week’s satellite images and passes · satellitemaxxing</title>')
     expect(head).toContain(`<meta name="description" content="${placeDescription(PARIS)}" />`)
     expect(head).toContain(`<link rel="canonical" href="${ORIGIN}/place/paris" />`)
     expect(head).toContain(`<meta property="og:url" content="${ORIGIN}/place/paris" />`)
@@ -84,7 +87,7 @@ describe('a place page', () => {
     expect(page).not.toContain('<"Rock">')
     expect(page).not.toContain('<b>')
     expect(page.split('</script>').length).toBe(TEMPLATE.split('</script>').length + 1) // only the place's own script is added
-    expect(headOf(page)).toContain('<title>A&#38;B &#60;&#34;Rock&#34;&#62; &#60;/script&#62;: this week’s satellite images and passes · Watched</title>')
+    expect(headOf(page)).toContain('<title>A&#38;B &#60;&#34;Rock&#34;&#62; &#60;/script&#62;: this week’s satellite images and passes · satellitemaxxing</title>')
     expect(parsePagePlace(/id="place-page">(.*?)<\/script>/.exec(page)?.[1])?.label).toBe(odd.label)
   })
 })

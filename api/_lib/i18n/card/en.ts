@@ -323,8 +323,8 @@ const card = {
     /** Its description */
     placeDescription: (place: string) =>
       `Every satellite that passed over ${place} in the last 7 days, and the actual pictures they took. What watched you this week?`,
-    /** The line people see while the page hands them to the app: the accent is the link, around the brand "Watched" (never translated) */
-    opening: ['Opening ', accent('Watched')] as Rich,
+    /** The line people see while the page hands them to the app: the accent is the link, around the brand "satellitemaxxing" */
+    opening: ['Opening ', accent('satellitemaxxing')] as Rich,
   },
   /**
    * A pass page's description, first sentence, for a satellite that took a picture, swept over the place or passed

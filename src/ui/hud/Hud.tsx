@@ -39,7 +39,7 @@ import s from './Hud.module.css'
 export const VERSION = 'v0.1'
 
 /** The brand: the top-left group's name, never translated (docs/I18N.md). */
-const BRAND = 'Watched'
+const BRAND = 'satellitemaxxing'
 
 /** Space kept between the top readouts and what the camera frames below them. */
 const TOP_GAP = 8

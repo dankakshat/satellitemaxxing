@@ -56,7 +56,7 @@ import { latLonToWorld, sunDirectionWorld } from '@/lib/geo'
 import { bootPlace } from '@/lib/placePage'
 import { useApp } from '@/state/store'
 import { kmPerTexel, type TextureLevel } from './framing'
-import { glx } from './debugGl'
+import { glx } from './debugGl.ts'
 import { detectMobile, provisionalTier, type QualityTier } from './quality'
 import { FRAME, type GlobeRuntime } from './runtime'
 

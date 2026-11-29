@@ -18,8 +18,8 @@ describe('About copy', () => {
   })
 
   it('credits the maker with his handle as the link', () => {
-    expect(flat(en.credits.madeBy.text('@armaangupt0'))).toBe('Armaan, [@armaangupt0] on X')
-    expect(flat(en.builtBy('@armaangupt0'))).toBe('Built by [@armaangupt0]')
+    expect(flat(en.credits.madeBy.text('@armaangupt0'))).toBe('satellitemaxxing · built on [@armaangupt0] (MIT)')
+    expect(flat(en.builtBy('@armaangupt0'))).toBe('satellitemaxxing · engine [@armaangupt0]')
   })
 
   it('has a heading for every section, and says more after three of the four verdicts', () => {

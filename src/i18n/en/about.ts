@@ -173,10 +173,9 @@ export default ns('about', {
 
   /** 05 · Credits: a label (mono caps) and a line. Keep every product, agency, licence and person's name as it is */
   credits: {
-    /** `handle` is the maker's X handle ("@armaangupt0", the link); "Armaan" is his name */
-    madeBy: { who: 'Made by', text: (handle: string): AboutPart[] => ['Armaan, ', link(handle), ' on X'] },
-    /** The row under it: the results' ask, which is the link to the maker's Buy Me a Coffee page. Keep the brand "Watched" */
-    support: { who: 'Support', text: [link('Help keep Watched free :)')] as AboutPart[] },
+    /** Attribution to the open-source orbital engine (MIT) */
+    madeBy: { who: 'Orbital engine', text: (handle: string): AboutPart[] => ['satellitemaxxing · built on ', link(handle), ' (MIT)'] },
+    support: { who: 'Telemetry', text: [link('View open-source engine on GitHub')] as AboutPart[] },
     gibs: 'Imagery from NASA’s GIBS, part of EOSDIS. GOES via NOAA and CIRA, Himawari via JMA.',
     archives: {
       who: 'Archives',
@@ -206,7 +205,7 @@ export default ns('about', {
   /** Key caps with names (mono caps in a small box): use the name printed on keyboards in your language */
   keyNames: { enter: 'Enter', space: 'Space', esc: 'Esc' },
 
-  /** The page's foot: "Built by @armaangupt0" (the handle is the link) */
-  builtBy: (handle: string): AboutPart[] => ['Built by ', link(handle)],
-  footerNote: 'Made from public data. We didn’t take any of these photos.',
+  /** The page's foot */
+  builtBy: (handle: string): AboutPart[] => ['satellitemaxxing · engine ', link(handle)],
+  footerNote: 'Made from public orbital & imagery archives.',
 })

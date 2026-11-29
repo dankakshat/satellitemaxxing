@@ -54,7 +54,7 @@ import {
 } from '../../../api/_lib/cardSpec'
 import { cropCrs, gridOfBox, isToneCollection, nativeBox } from '../../../api/_lib/toneRender'
 import { loadPhoto } from '../results/images'
-import { coverPinKey, pinnedOrder } from '../results/gallery'
+import { coverPinKey, pinnedOrder } from '../results/gallery.ts'
 import { orderPhotos } from '../results/lib/photos'
 import { canonicalPlace, cityLevelLabel, platformDisplayName } from '@/lib/backend'
 import { captureFor, cropSpec, displayUrl } from '../results/lib/captures'

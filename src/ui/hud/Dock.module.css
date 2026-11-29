@@ -1,0 +1,115 @@
+.dock {
+  position: fixed;
+  inset-inline-start: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: calc(var(--z-panel) + 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px;
+  border-radius: var(--r-pill);
+  background: rgb(22 24 29 / 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 18px 42px -12px rgb(0 0 0 / 0.78),
+    inset 0 1px 0 var(--glass-highlight);
+  pointer-events: auto;
+  transition: opacity var(--d-sm) var(--ease-out), transform var(--d-sm) var(--ease-out);
+}
+
+.item {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bone-2);
+  background: transparent;
+  transition:
+    background-color var(--d-hover) var(--ease-out),
+    color var(--d-hover) var(--ease-out),
+    transform var(--d-hover) var(--ease-out),
+    box-shadow var(--d-hover) var(--ease-out);
+}
+
+.item:hover {
+  color: var(--bone);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.item:active {
+  transform: scale(0.94);
+}
+
+.item[data-active='true'] {
+  background: var(--bone);
+  color: var(--ink-0);
+  box-shadow:
+    0 4px 16px rgb(243 239 230 / 0.28),
+    0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+.item[data-active='true']:hover {
+  background: #ffffff;
+  color: var(--ink-0);
+}
+
+/* Desktop tooltip pill appearing smoothly beside each dock icon */
+.tip {
+  position: absolute;
+  inset-inline-start: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(calc(-4px * var(--dir-x)));
+  padding: 5px 10px;
+  border-radius: var(--r-badge);
+  background: rgb(16 18 22 / 0.94);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.65);
+  transition:
+    opacity var(--d-hover) var(--ease-out),
+    transform var(--d-hover) var(--ease-out);
+}
+
+.item:hover .tip,
+.item:focus-visible .tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 980px) {
+  .dock {
+    inset-inline-start: 50%;
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    flex-direction: row;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .tip {
+    display: none;
+  }
+}
+
+/* Yield gently while fullscreen search input or bottom sheet detail takes the mobile screen */
+@media (max-width: 980px) {
+  :global(body:has([data-searching='true'])) .dock,
+  :global(body:has([data-overlay='true'])) .dock {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(10px);
+  }
+}

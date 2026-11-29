@@ -1,31 +1,10 @@
-<p align="center">
-  <a href="https://www.watched.earth">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="public/brand/wordmark.svg">
-      <img src="public/brand/wordmark-ink.svg" alt="Watched." width="200">
-    </picture>
-  </a>
-</p>
+<h1 align="center">satellitemaxxing.</h1>
 
-<h3 align="center">Something watched you this&nbsp;week.</h3>
+<h3 align="center">Every satellite overhead, reimagined in obsidian &amp; gold glass.</h3>
 
 <p align="center">
-  Pick any place on Earth. Watched shows every satellite that passed over it in the last 7 days, and the real images they took.<br>
-  Free, no sign-up. The orbit maths runs in your browser.
-</p>
-
-<p align="center">
-  <a href="https://www.watched.earth"><b>www.watched.earth</b></a>
-  <br>
-  <sub>1,000,000+ users in its first week · 500+ points on <a href="https://news.ycombinator.com/item?id=50428907">Hacker News</a> · MIT licensed</sub>
-</p>
-
-<p align="center">
-  <a href="https://www.watched.earth/?q=25.1124,55.139&n=Palm%20Jumeirah">
-    <img src="docs/readme/hero.jpg" width="100%" alt="Watched on a laptop. A night-side globe centred on the Gulf, city lights across Arabia and India, an orange reticle on Palm Jumeirah. The panel on the right reads 'In the last 7 days, 262 satellites watched Palm Jumeirah. 1,713 images were made public.' above a Sentinel-2B photo of the island tagged Closest look, a Time-lapse row and four pass counts. A timeline of the week runs along the bottom.">
-  </a>
-  <br>
-  <sub>Palm Jumeirah, Dubai, 14 November 2026. <a href="https://www.watched.earth/?q=25.1124,55.139&n=Palm%20Jumeirah">Open it live</a>.</sub>
+  Pick any place on Earth. <b>satellitemaxxing</b> tracks 17,000+ satellites in your browser via SGP4, pulls real optical, radar, and geostationary Earth observation imagery, and frames it over an interactive 3D studio orbital stage.<br>
+  Built on <a href="https://github.com/dev-Armaan/satellites">dev-Armaan/satellites</a> (MIT).
 </p>
 
 ## What it does
